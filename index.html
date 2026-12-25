@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -67,11 +67,15 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       background-color: #FDFDFD;
       color: #0A0909;
-      overflow-x: hidden;
       cursor: default;
     }
 
@@ -204,13 +208,15 @@
   <div id="cursor-ring" class="cursor-ring hidden md:block"></div>
 
   <!-- Global Architectural Light Grid & Ambient Backlights -->
-  <div class="fixed inset-0 bg-grid-pattern opacity-[0.6] pointer-events-none z-0"></div>
-  <div class="ambient-warm w-[550px] h-[550px] bg-sand/25 -top-40 -left-40"></div>
-  <div class="ambient-warm w-[600px] h-[600px] bg-terracotta/12 top-[30%] -right-40"></div>
-  <div class="ambient-warm w-[500px] h-[500px] bg-sand/20 bottom-[10%] -left-32"></div>
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+    <div class="absolute inset-0 bg-grid-pattern opacity-[0.6]"></div>
+    <div class="ambient-warm w-[300px] h-[300px] sm:w-[550px] sm:h-[550px] bg-sand/25 -top-28 -left-28 sm:-top-40 sm:-left-40"></div>
+    <div class="ambient-warm w-[320px] h-[320px] sm:w-[600px] sm:h-[600px] bg-terracotta/12 top-[30%] -right-28 sm:-right-40"></div>
+    <div class="ambient-warm w-[280px] h-[280px] sm:w-[500px] sm:h-[500px] bg-sand/20 bottom-[10%] -left-24 sm:-left-32"></div>
+  </div>
 
   <!-- React Container -->
-  <div id="root" class="relative z-10"></div>
+  <div id="root" class="relative z-10 w-full overflow-x-hidden"></div>
 
   <!-- React & Babel CDNs -->
   <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
@@ -851,11 +857,11 @@
           </header>
 
           {/* MAIN CONTENT */}
-          <main className="flex-grow">
+          <main className="flex-grow w-full overflow-x-hidden">
 
             {/* HERO SECTION */}
-            <section id="hero" className="relative min-h-screen pt-36 pb-20 flex items-center justify-center overflow-hidden">
-              <div className="max-w-6xl mx-auto px-6 w-full">
+            <section id="hero" className="relative min-h-screen pt-28 pb-16 sm:pt-36 sm:pb-20 flex items-center justify-center overflow-hidden">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full">
                 
                 {/* Meta Top Line */}
                 <ScrollReveal className="flex flex-wrap items-center justify-between gap-4 mb-8 text-xs font-mono tracking-widest text-muted">
@@ -870,13 +876,13 @@
                 </ScrollReveal>
 
                 {/* Editorial Headline */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                   
-                  <div className="lg:col-span-8 text-left">
+                  <div className="lg:col-span-8 text-left min-w-0">
                     <ScrollReveal delay={100}>
                       <span className="section-num mb-4">JAVA ARCHITECT & DEVELOPER</span>
                       
-                      <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold text-onyx tracking-tight leading-[1.08] mb-6">
+                      <h1 className="font-display text-[2rem] sm:text-5xl md:text-7xl font-extrabold text-onyx tracking-tight leading-[1.12] sm:leading-[1.08] mb-6 break-words">
                         Building full-stack <br className="hidden sm:inline" />
                         <span className="text-terracotta">
                           Java architectures
@@ -885,7 +891,7 @@
                       </h1>
 
                       {/* Interactive Typewriter Moniker */}
-                      <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-white border border-onyx/[0.08] shadow-sm mb-8 font-mono text-sm sm:text-base text-muted">
+                      <div className="inline-flex flex-wrap items-center gap-2 px-3.5 py-2 sm:px-4 rounded-2xl bg-white border border-onyx/[0.08] shadow-sm mb-8 font-mono text-xs sm:text-base text-muted max-w-full">
                         <span className="text-terracotta font-semibold">~/role:</span>
                         <span className="text-onyx font-bold">{typedRole}</span>
                         <span className="w-2 h-4 bg-terracotta animate-pulse"></span>
@@ -951,8 +957,8 @@
                   </div>
 
                   {/* Hero Right: Portrait Frame with Raju V's Photo */}
-                  <div className="lg:col-span-4 flex justify-center">
-                    <ScrollReveal delay={250} className="relative w-full max-w-sm">
+                  <div className="lg:col-span-4 flex justify-center min-w-0">
+                    <ScrollReveal delay={250} className="relative w-full max-w-xs sm:max-w-sm mx-auto">
                       
                       {/* Ambient Accent Ring */}
                       <div className="absolute -inset-2 rounded-[32px] bg-gradient-to-tr from-sand/40 via-terracotta/20 to-sand/30 blur-xl opacity-75"></div>
@@ -992,25 +998,25 @@
                 </div>
 
                 {/* Metrics / Key Indicators Banner */}
-                <ScrollReveal delay={350} className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4">
+                <ScrollReveal delay={350} className="mt-14 sm:mt-20 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
                   
-                  <div className="editorial-card p-6 rounded-2xl text-left">
-                    <span className="text-3xl font-display font-extrabold text-onyx block mb-1">05+</span>
+                  <div className="editorial-card p-4 sm:p-6 rounded-2xl text-left">
+                    <span className="text-2xl sm:text-3xl font-display font-extrabold text-onyx block mb-1">05+</span>
                     <span className="text-xs font-mono uppercase tracking-wider text-muted">Deployed Projects</span>
                   </div>
 
-                  <div className="editorial-card p-6 rounded-2xl text-left">
-                    <span className="text-3xl font-display font-extrabold text-onyx block mb-1">03</span>
+                  <div className="editorial-card p-4 sm:p-6 rounded-2xl text-left">
+                    <span className="text-2xl sm:text-3xl font-display font-extrabold text-onyx block mb-1">03</span>
                     <span className="text-xs font-mono uppercase tracking-wider text-muted">Verified Certifications</span>
                   </div>
 
-                  <div className="editorial-card p-6 rounded-2xl text-left">
-                    <span className="text-3xl font-display font-extrabold text-onyx block mb-1">16+</span>
+                  <div className="editorial-card p-4 sm:p-6 rounded-2xl text-left">
+                    <span className="text-2xl sm:text-3xl font-display font-extrabold text-onyx block mb-1">16+</span>
                     <span className="text-xs font-mono uppercase tracking-wider text-muted">Technical Competencies</span>
                   </div>
 
-                  <div className="editorial-card p-6 rounded-2xl text-left">
-                    <span className="text-3xl font-display font-extrabold text-onyx block mb-1">100%</span>
+                  <div className="editorial-card p-4 sm:p-6 rounded-2xl text-left">
+                    <span className="text-2xl sm:text-3xl font-display font-extrabold text-onyx block mb-1">100%</span>
                     <span className="text-xs font-mono uppercase tracking-wider text-muted">Production Mindset</span>
                   </div>
 
@@ -1048,8 +1054,8 @@
             </div>
 
             {/* SECTION 01: ABOUT ME */}
-            <section id="about" className="py-28 relative">
-              <div className="max-w-6xl mx-auto px-6">
+            <section id="about" className="py-16 sm:py-24 md:py-28 relative">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 
                 {/* Header */}
                 <ScrollReveal className="text-left mb-16">
@@ -1062,7 +1068,7 @@
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                   
                   {/* Left Narrative Column */}
-                  <div className="lg:col-span-7 text-left space-y-6">
+                  <div className="lg:col-span-7 text-left space-y-6 min-w-0">
                     <ScrollReveal delay={100}>
                       <h3 className="text-xl sm:text-2xl font-display font-bold text-onyx">
                         Passionate Java Full Stack Developer & App Builder
@@ -1094,7 +1100,7 @@
                   </div>
 
                   {/* Right Bento Grid Cards */}
-                  <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 min-w-0">
                     
                     <ScrollReveal delay={100} className="editorial-card p-6 rounded-2xl text-left">
                       <div className="w-10 h-10 rounded-xl bg-sand/20 flex items-center justify-center text-terracotta mb-4">
@@ -1136,8 +1142,8 @@
             </section>
 
             {/* SECTION 02: SERVICES / CORE EXPERTISE */}
-            <section id="services" className="py-28 border-t border-onyx/[0.08] relative bg-surface-subtle">
-              <div className="max-w-6xl mx-auto px-6">
+            <section id="services" className="py-16 sm:py-24 md:py-28 border-t border-onyx/[0.08] relative bg-surface-subtle">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 
                 {/* Header */}
                 <ScrollReveal className="text-left mb-16">
@@ -1153,7 +1159,7 @@
                     <ScrollReveal 
                       key={service.number} 
                       delay={index * 80}
-                      className="editorial-card p-8 rounded-3xl flex flex-col justify-between text-left group"
+                      className="editorial-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between text-left group min-w-0"
                     >
                       <div>
                         <div className="flex items-center justify-between mb-6">
@@ -1189,8 +1195,8 @@
             </section>
 
             {/* SECTION 03: SKILLS & TOOLKIT */}
-            <section id="skills" className="py-28 border-t border-onyx/[0.08] relative">
-              <div className="max-w-6xl mx-auto px-6">
+            <section id="skills" className="py-16 sm:py-24 md:py-28 border-t border-onyx/[0.08] relative">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 text-left">
@@ -1276,8 +1282,8 @@
             </section>
 
             {/* SECTION 04: SELECTED WORKS / PROJECTS (Divided into Full-Stack and Frontend) */}
-            <section id="projects" className="py-28 border-t border-onyx/[0.08] bg-surface-subtle relative">
-              <div className="max-w-6xl mx-auto px-6">
+            <section id="projects" className="py-16 sm:py-24 md:py-28 border-t border-onyx/[0.08] bg-surface-subtle relative">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 text-left">
@@ -1289,7 +1295,7 @@
                   </ScrollReveal>
 
                   {/* Filter Pills */}
-                  <ScrollReveal delay={150} className="mt-6 md:mt-0 flex gap-2">
+                  <ScrollReveal delay={150} className="mt-6 md:mt-0 flex flex-wrap gap-2">
                     {[
                       { key: 'All', label: 'All Works' },
                       { key: 'Full-Stack', label: 'Full-Stack Projects' },
@@ -1335,12 +1341,12 @@
                           <ScrollReveal
                             key={project.id}
                             delay={index * 100}
-                            className="editorial-card rounded-[32px] p-6 sm:p-8 text-left group overflow-hidden"
+                            className="editorial-card rounded-[24px] sm:rounded-[32px] p-5 sm:p-8 text-left group overflow-hidden"
                           >
                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                               
                               {/* Image Showcase */}
-                              <div className="lg:col-span-6 order-2 lg:order-1">
+                              <div className="lg:col-span-6 order-2 lg:order-1 min-w-0">
                                 <a 
                                   href={project.live || project.github} 
                                   target="_blank" 
@@ -1361,7 +1367,7 @@
                               </div>
 
                               {/* Details */}
-                              <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-between">
+                              <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-between min-w-0">
                                 <div>
                                   <div className="flex flex-wrap items-center gap-2 mb-3">
                                     <span className="font-mono text-xs text-terracotta font-bold uppercase tracking-wider">
@@ -1464,12 +1470,12 @@
                           <ScrollReveal
                             key={project.id}
                             delay={index * 100}
-                            className="editorial-card rounded-[32px] p-6 sm:p-8 text-left group overflow-hidden"
+                            className="editorial-card rounded-[24px] sm:rounded-[32px] p-5 sm:p-8 text-left group overflow-hidden"
                           >
                             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                               
                               {/* Image Showcase */}
-                              <div className="lg:col-span-6 order-2 lg:order-1">
+                              <div className="lg:col-span-6 order-2 lg:order-1 min-w-0">
                                 <a 
                                   href={project.live || project.github} 
                                   target="_blank" 
@@ -1490,7 +1496,7 @@
                               </div>
 
                               {/* Details */}
-                              <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-between">
+                              <div className="lg:col-span-6 order-1 lg:order-2 flex flex-col justify-between min-w-0">
                                 <div>
                                   <div className="flex flex-wrap items-center gap-2 mb-3">
                                     <span className="font-mono text-xs text-terracotta font-bold uppercase tracking-wider">
@@ -1577,8 +1583,8 @@
             </section>
 
             {/* SECTION 05: CERTIFICATES & ACCREDITATIONS */}
-            <section id="certificates" className="py-28 border-t border-onyx/[0.08] relative">
-              <div className="max-w-6xl mx-auto px-6">
+            <section id="certificates" className="py-16 sm:py-24 md:py-28 border-t border-onyx/[0.08] relative">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 text-left">
@@ -1731,8 +1737,8 @@
             )}
 
             {/* SECTION 06: EDUCATION & TIMELINE */}
-            <section id="education" className="py-28 border-t border-onyx/[0.08] relative bg-surface-subtle">
-              <div className="max-w-6xl mx-auto px-6">
+            <section id="education" className="py-16 sm:py-24 md:py-28 border-t border-onyx/[0.08] relative bg-surface-subtle">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 
                 {/* Header */}
                 <ScrollReveal className="text-left mb-16">
@@ -1745,12 +1751,12 @@
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                   
                   {/* Left Column: Education Timeline */}
-                  <div className="lg:col-span-7 space-y-8 text-left">
-                    <ScrollReveal className="relative pl-8 border-l-2 border-sand/50 space-y-10">
+                  <div className="lg:col-span-7 space-y-8 text-left min-w-0">
+                    <ScrollReveal className="relative pl-6 sm:pl-8 border-l-2 border-sand/50 space-y-8 sm:space-y-10">
                       
                       {/* 1. Sri Venkateshwara College of Engineering */}
                       <div className="relative">
-                        <div className="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-terracotta border-4 border-canvas shadow-md flex items-center justify-center"></div>
+                        <div className="absolute -left-[33px] sm:-left-[41px] top-1.5 w-6 h-6 rounded-full bg-terracotta border-4 border-canvas shadow-md flex items-center justify-center"></div>
                         <div className="editorial-card p-6 rounded-2xl">
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <span className="text-xs font-mono font-bold uppercase tracking-wider text-terracotta">
@@ -1772,7 +1778,7 @@
 
                       {/* 2. S J PU COLLEGE */}
                       <div className="relative">
-                        <div className="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-espresso border-4 border-canvas shadow-md flex items-center justify-center"></div>
+                        <div className="absolute -left-[33px] sm:-left-[41px] top-1.5 w-6 h-6 rounded-full bg-espresso border-4 border-canvas shadow-md flex items-center justify-center"></div>
                         <div className="editorial-card p-6 rounded-2xl">
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <span className="text-xs font-mono font-bold uppercase tracking-wider text-espresso">
@@ -1794,7 +1800,7 @@
 
                       {/* 3. Surya English Medium School */}
                       <div className="relative">
-                        <div className="absolute -left-[41px] top-1.5 w-6 h-6 rounded-full bg-sand-dark border-4 border-canvas flex items-center justify-center"></div>
+                        <div className="absolute -left-[33px] sm:-left-[41px] top-1.5 w-6 h-6 rounded-full bg-sand-dark border-4 border-canvas flex items-center justify-center"></div>
                         <div className="editorial-card p-6 rounded-2xl">
                           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <span className="text-xs font-mono font-bold uppercase tracking-wider text-muted">
@@ -1887,12 +1893,12 @@
             </section>
 
             {/* COLLABORATION BANNER */}
-            <section className="py-24 border-t border-onyx/[0.08] relative overflow-hidden bg-canvas">
-              <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <section className="py-16 sm:py-24 border-t border-onyx/[0.08] relative overflow-hidden bg-canvas">
+              <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center relative z-10">
                 <ScrollReveal>
                   <span className="section-num mb-4 justify-center">GET INVOLVED</span>
                   
-                  <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-onyx tracking-tight mb-6 mt-2">
+                  <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold text-onyx tracking-tight mb-6 mt-2">
                     Let's build something exceptional.
                   </h2>
                   
@@ -1921,8 +1927,8 @@
             </section>
 
             {/* SECTION 07: CONTACT & INQUIRIES */}
-            <section id="contact" className="py-28 border-t border-onyx/[0.08] relative">
-              <div className="max-w-6xl mx-auto px-6">
+            <section id="contact" className="py-16 sm:py-24 md:py-28 border-t border-onyx/[0.08] relative">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 
                 {/* Header */}
                 <ScrollReveal className="text-left mb-16">
@@ -1947,14 +1953,14 @@
 
                       <div className="space-y-4">
                         
-                        <div className="editorial-card p-5 rounded-2xl flex items-center justify-between">
-                          <div className="flex items-center gap-4">
-                            <div className="w-10 h-10 rounded-xl bg-sand/20 flex items-center justify-center text-terracotta">
+                        <div className="editorial-card p-4 sm:p-5 rounded-2xl flex items-center justify-between gap-3">
+                          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+                            <div className="w-10 h-10 rounded-xl bg-sand/20 flex items-center justify-center text-terracotta flex-shrink-0">
                               <Icon name="mail" className="w-5 h-5" />
                             </div>
-                            <div>
+                            <div className="min-w-0">
                               <span className="text-[10px] font-mono uppercase tracking-widest text-muted block">Direct Email</span>
-                              <a href={`mailto:${emailAddress}`} className="text-sm font-semibold text-onyx hover:text-terracotta transition-colors">
+                              <a href={`mailto:${emailAddress}`} className="text-sm font-semibold text-onyx hover:text-terracotta transition-colors break-all">
                                 {emailAddress}
                               </a>
                             </div>
@@ -1995,9 +2001,9 @@
                   </div>
 
                   {/* Right Column: Interactive Form */}
-                  <div className="lg:col-span-7">
+                  <div className="lg:col-span-7 min-w-0">
                     <ScrollReveal delay={150}>
-                      <form onSubmit={handleFormSubmit} className="editorial-card p-8 rounded-3xl text-left space-y-5">
+                      <form onSubmit={handleFormSubmit} className="editorial-card p-5 sm:p-8 rounded-3xl text-left space-y-5">
                         
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
@@ -2082,8 +2088,8 @@
           </main>
 
           {/* EDITORIAL FOOTER */}
-          <footer className="border-t border-onyx/[0.08] bg-canvas py-12 relative z-20">
-            <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-left">
+          <footer className="border-t border-onyx/[0.08] bg-canvas py-10 sm:py-12 relative z-20">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
               
               <div>
                 <span className="font-display text-lg font-bold text-onyx tracking-tight">Raju V</span>
